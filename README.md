@@ -8,8 +8,25 @@ A retro 90s/2000s music visualizer that runs at 60 FPS right inside your termina
 
 ## 1. Download & Run
 
-### Option A: One-Step Install (`pip` / `pipx` / `uv`)
-Clone the repository and install it into a virtual environment (or globally with `pipx`):
+### Option A: Zero-Install Runner (`uvx` / `pipx`)
+Once published to PyPI, you can launch `terminal-trip` immediately without cloning or managing a virtual environment:
+
+```powershell
+# Run instantly in an isolated ephemeral environment
+uvx terminal-trip
+# or
+pipx run terminal-trip
+
+# Or install globally as a CLI command
+uv tool install terminal-trip
+# or
+pipx install terminal-trip
+```
+
+*(You can also run directly from GitHub at any time via `uvx --from git+https://github.com/vhoudoverdov/terminal-trip.git terminal-trip` or `pipx run --spec git+https://github.com/vhoudoverdov/terminal-trip.git terminal-trip`.)*
+
+### Option B: Clone & Install (`pip` / `venv`)
+Clone the repository and install it into a local virtual environment:
 
 ```powershell
 git clone https://github.com/vhoudoverdov/terminal-trip.git
@@ -25,7 +42,7 @@ python -m venv .venv
 
 *(On macOS / Linux, replace `.\.venv\Scripts\` with `./.venv/bin/`.)*
 
-### Option B: Strict Hash-Verified Install
+### Option C: Strict Hash-Verified Install
 If you want cryptographic SHA-256 verification of every downloaded wheel:
 
 ```powershell
@@ -124,3 +141,14 @@ While `terminal-trip` is running, use your keyboard to switch visual patterns, c
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## 6. Continuous Integration & Automated Releases
+
+- **Cross-Platform CI (`.github/workflows/ci.yml`)**: Every push and pull request runs the unit test suite (`tests/test_terminal_trip.py`), CLI entry-point verification (`terminal-trip --version`), a headless 8-preset benchmark (`--bench 30`), and distribution wheel builds across **Windows, macOS, and Ubuntu Linux** (Python 3.10–3.13).
+- **Automated Tag Releases & PyPI Publishing (`.github/workflows/release.yml`)**: Pushing a semantic version tag (`v*.*.*`, e.g., `git tag -a v0.2.2 -m "Release v0.2.2" && git push origin v0.2.2`) automatically:
+  1. Verifies that the git tag matches `pyproject.toml` and `updater.__version__`.
+  2. Runs the unit test suite and builds the `.whl` and `.tar.gz` distributions.
+  3. Creates a **GitHub Release** with auto-generated release notes and attached build artifacts (which `terminal-trip --check-update` and `terminal-trip --update` consume automatically).
+  4. Publishes the package to **PyPI** via Trusted Publishing (OIDC) so `uvx terminal-trip` and `pipx run terminal-trip` always serve the latest release.

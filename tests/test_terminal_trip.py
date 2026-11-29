@@ -409,6 +409,23 @@ class TestClientUpdater(unittest.TestCase):
         rc_upd = main(["--update"], fetcher=fetch_newer, runner=fake_runner)
         self.assertEqual(rc_upd, 0)
 
+    def test_packaging_metadata_and_workflows_consistency(self):
+        repo_root = Path(__file__).resolve().parent.parent
+        pyproject_text = (repo_root / "pyproject.toml").read_text(encoding="utf-8")
+
+        # 1. Verify pyproject.toml version matches updater.__version__
+        self.assertIn(f'version = "{__version__}"', pyproject_text)
+
+        # 2. Verify all top-level Python modules are listed in py-modules for wheel packaging
+        for mod in ("main", "audio", "palettes", "renderer", "updater"):
+            self.assertTrue((repo_root / f"{mod}.py").is_file(), f"missing {mod}.py")
+            self.assertIn(f'"{mod}"', pyproject_text)
+
+        # 3. Verify console script entry point and GitHub Actions workflows exist
+        self.assertIn('terminal-trip = "main:main"', pyproject_text)
+        self.assertTrue((repo_root / ".github" / "workflows" / "ci.yml").is_file())
+        self.assertTrue((repo_root / ".github" / "workflows" / "release.yml").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
