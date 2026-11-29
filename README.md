@@ -2,19 +2,19 @@
 
 A retro 90s/2000s music visualizer that runs at 60 FPS right inside your terminal. Inspired by Winamp's **Geiss / MilkDrop**, Windows Media Player's **Bars and Waves / Ambience** and music visualizations from previous decades.
 
-To understand the implementation details (including the mathematical background for the animations and the theory behind how the tool works) see [ARCHITECTURE.md](ARCHITECTURE.md)
+To understand the implementation details (including the mathematical background for the animations and the theory behind how the tool works) see [ARCHITECTURE.md](https://github.com/vhoudoverdov/terminal-trip/blob/main/ARCHITECTURE.md)
 
 Created with Google Antigravity.
 
 # Visualization Gallery
-![Geiss Vortex](gif/geiss-vortex.gif)
-![Plasma Fire](gif/plasma-fire.gif)
-![Bars & Waves](gif/bars-waves.gif)
-![Cymatic Lab](gif/cymatic-lab.gif)
-![Julia Fractal](gif/julia-fractal.gif)
-![3D Attractor](gif/3d-attractor.gif)
-![Lux Wormhole](gif/synth-horizon.gif)
-![Lux Wormhole](gif/lux-wormhole.gif)
+![Geiss Vortex](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/geiss-vortex.gif)
+![Plasma Fire](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/plasma-fire.gif)
+![Bars & Waves](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/bars-waves.gif)
+![Cymatic Lab](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/cymatic-lab.gif)
+![Julia Fractal](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/julia-fractal.gif)
+![3D Attractor](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/3d-attractor.gif)
+![SynthHorizon](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/synth-horizon.gif)
+![LUT Wormhole](https://raw.githubusercontent.com/vhoudoverdov/terminal-trip/main/gif/lut-wormhole.gif)
 
 ---
 

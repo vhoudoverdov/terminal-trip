@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "terminal-trip"
-version = "0.2.1"
-description = "90s/2000s demoscene, Winamp (Geiss/MilkDrop), and WMP-inspired music visualizer for the terminal"
+version = "0.2.2"
+description = "A retro 90s/2000s music visualizer that runs at 60 FPS right inside your terminal—inspired by Winamp's Geiss / MilkDrop, Windows Media Player's Bars and Waves, and classic demoscene visualizations"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
