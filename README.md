@@ -21,7 +21,7 @@ Created with Google Antigravity.
 ## 1. Download & Run
 
 ### Option A: Zero-Install Runner (`uvx` / `pipx`)
-Once published to PyPI, you can launch `terminal-trip` immediately without cloning or managing a virtual environment:
+You can launch `terminal-trip` immediately without cloning or managing a virtual environment:
 
 ```powershell
 # Run instantly in an isolated ephemeral environment
